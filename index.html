@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Questionnaire Santé</title>
+<style>
+body { font-family: Arial, sans-serif; background:#f5f5f5; padding:20px; }
+h1 { text-align:center; color:#2c3e50; }
+h2 { color:#34495e; margin-top:30px; }
+.section { background:#fff; padding:15px; border-radius:8px; margin-bottom:20px; box-shadow:0 2px 5px rgba(0,0,0,0.1);}
+label { display:block; margin-top:10px; }
+select { width:100%; padding:5px; margin-top:5px; }
+button { margin-top:20px; padding:10px 20px; font-size:16px; cursor:pointer; border:none; background:#2980b9; color:white; border-radius:5px;}
+button:hover { background:#3498db; }
+canvas { margin-top:20px; }
+</style>
+</head>
+<body>
+
+<h1>Questionnaire Santé Globale</h1>
+
+<form id="questionnaire">
+
+<div class="section">
+<h2>Questionnaire</h2>
+
+<!-- Questions listées -->
+<label>1. Inconfort stomacal :</label>
+<select name="q1"><option value="0">Rare / Jamais</option><option value="1">1-3 fois/mois</option><option value="2">+1 fois/semaine</option></select>
+
+<label>2. Congestion pulmonaire :</label>
+<select name="q2"><option value="0">Rare / Jamais</option><option value="1">1-3 fois/mois</option><option value="2">+1 fois/semaine</option></select>
+
+<label>3. Déshydratation ou soif :</label>
+<select name="q3"><option value="0">Rare / Jamais</option><option value="1">1-3 fois/mois</option><option value="2">+1 fois/semaine</option></select>
+
+<label>4. Indigestion type gaz :</label>
+<select name="q4"><option value="0">Rare / Jamais</option><option value="1">1-3 fois/mois</option><option value="2">+1 fois/semaine</option></select>
+
+<label>5. Problèmes de circulation :</label>
+<select name="q5"><option value="0">Rare / Jamais</option><option value="1">1-3 fois/mois</option><option value="2">+1 fois/semaine</option></select>
+
+<label>6. Troubles intestinaux :</label>
+<select name="q6"><option value="0">Rare / Jamais</option><option value="1">1-3 fois/mois</option><option value="2">+1 fois/semaine</option></select>
+
+<label>7. Infections à levures :</label>
+<select name="q7"><option value="0">Rare / Jamais</option><option value="1">1-3 fois/mois</option><option value="2">+1 fois/semaine</option></select>
+
+<label>8. Rots ou éructations :</label>
+<select name="q8"><option value="0">Rare / Jamais</option><option value="1">1-3 fois/mois</option><option value="2">+1 fois/semaine</option></select>
+
+<label>9. Enrouement ou laryngite :</label>
+<select name="q9"><option value="0">Rare / Jamais</option><option value="1">1-3 fois/mois</option><option value="2">+1 fois/semaine</option></select>
+
+<label>10. Pieds gonflés :</label>
+<select name="q10"><option value="0">Rare / Jamais</option><option value="1">1-3 fois/mois</option><option value="2">+1 fois/semaine</option></select>
+
+<!-- Ajoute les autres questions ici de la même manière jusqu'à 63 -->
+<label>62. Cauchemars :</label>
+<select name="q62"><option value="0">Rare / Jamais</option><option value="1">1-3 fois/mois</option><option value="2">+1 fois/semaine</option></select>
+
+<label>63. Isolement :</label>
+<select name="q63"><option value="0">Rare / Jamais</option><option value="1">1-3 fois/mois</option><option value="2">+1 fois/semaine</option></select>
+
+</div>
+
+<button type="button" onclick="calculerScores()">Voir les résultats</button>
+</form>
+
+<canvas id="chart" width="800" height="400"></canvas>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+function calculerScores() {
+    const form = document.getElementById('questionnaire');
+    const scores = {
+        digestif: 0,
+        circulatoire: 0,
+        sommeil: 0,
+        émotion: 0,
+        reproductif: 0,
+        musculo:0,
+        nerveux:0,
+        divers:0
+    };
+
+    // Ici tu dois classer chaque question dans un thème, exemple simplifié :
+    // digestif : q1,q3,q4,q6,q8,q11,q14,q36,q58
+    scores.digestif += parseInt(form.q1.value);
+    scores.digestif += parseInt(form.q3.value);
+    scores.digestif += parseInt(form.q4.value);
+    scores.digestif += parseInt(form.q6.value);
+    scores.digestif += parseInt(form.q8.value);
+    scores.digestif += parseInt(form.q36.value);
+    scores.digestif += parseInt(form.q58.value);
+
+    // sommeil : q19,q62
+    scores.sommeil += parseInt(form.q19.value);
+    scores.sommeil += parseInt(form.q62.value);
+
+    // émotion : q26,q44,q49,q50,q56,q61,q63
+    scores.émotion = 0;
+    ['q26','q44','q49','q50','q56','q61','q63'].forEach(q=>{scores.émotion += parseInt(form[q].value);});
+
+    // Reproductif : q41,q7
+    scores.reproductif += parseInt(form.q7.value);
+    scores.reproductif += parseInt(form.q41.value);
+
+    // Musculo : q48,q53,q60
+    scores.musculo += parseInt(form.q48.value);
+    scores.musculo += parseInt(form.q53.value);
+    scores.musculo += parseInt(form.q60.value);
+
+    // Nerveux : q45,q52,q46
+    scores.nerveux += parseInt(form.q45.value);
+    scores.nerveux += parseInt(form.q52.value);
+    scores.nerveux += parseInt(form.q46.value);
+
+    // Circulatoire/others : q5,q10
+    scores.circulatoire += parseInt(form.q5.value);
+    scores.circulatoire += parseInt(form.q10.value);
+
+    // Couleur selon score : 0-4 vert, 6-10 orange, 12+ rouge
+    const colors = val=>{
+        if(val<=4) return 'green';
+        else if(val<=10) return 'orange';
+        else return 'red';
+    };
+
+    const ctx = document.getElementById('chart').getContext('2d');
+    if(window.myChart) window.myChart.destroy();
+
+    window.myChart = new Chart(ctx,{
+        type:'bar',
+        data:{
+            labels: Object.keys(scores),
+            datasets:[{
+                label:'Score par thème',
+                data:Object.values(scores),
+                backgroundColor:Object.values(scores).map(v=>colors(v))
+            }]
+        },
+        options:{ scales:{ y:{ beginAtZero:true } } }
+    });
+}
+</script>
+
+</body>
+</html>
